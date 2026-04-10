@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plotter Patterns</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Plotter Patterns</h1>
+  <span>VG-X4 Writer / g-code export</span>
+</header>
+
+<div class="workspace">
+
+  <!-- ── Левая колонка: список паттернов + экспорт ── -->
+  <aside class="col-patterns">
+
+    <div class="section-label">Генераторы</div>
+
+    <!-- карточки монтируются сюда через PLOTTER.register() -->
+    <div id="pattern-list"></div>
+
+  </aside>
+
+  <!-- ── Центр: холст + инфо ── -->
+  <main class="col-canvas">
+    <canvas id="c" width="660" height="520"></canvas>
+    <div id="info-bar">
+      <div>линий:<span id="iLines">—</span></div>
+      <div>сегм.:<span id="iSegs">—</span></div>
+      <div>размер:<span id="iSize">—</span></div>
+      <div id="iStatus">инициализация…</div>
+    </div>
+    <div class="actions-center">
+      <div id="animControls" style="display:none">
+        <button class="btn dim" id="btnFreeze">⏸ заморозить</button>
+      </div>
+      <button class="btn primary" id="btnExport">экспорт G-code ↗</button>
+      <button class="btn dim"     id="btnBbox">bbox контур ↗</button>
+      <button class="btn dim"     id="btnPenTest">тест пера ↗</button>
+      <button class="btn"         id="btnRegen">пересчитать</button>
+    </div>
+  </main>
+
+  <!-- ── Правая колонка: параметры активного генератора + вывод + перо ── -->
+  <aside class="col-params">
+
+    <!-- панели параметров генераторов монтируются сюда через PLOTTER.register() -->
+    <div id="generator-panels"></div>
+
+    <div class="divider"></div>
+
+    <!-- ── Вывод ── -->
+    <div>
+      <div class="section-label">Вывод</div>
+      <div class="param-group">
+        <div class="param"><label>ширина, мм</label><span class="val" id="vout-w">200</span></div>
+        <input type="range" id="out-w" min="20" max="300" step="5" value="200">
+        <div class="param"><label>высота, мм</label><span class="val" id="vout-h">160</span></div>
+        <input type="range" id="out-h" min="20" max="246" step="5" value="160">
+        <div class="param"><label>отступ X, мм</label><span class="val" id="vout-ox">55</span></div>
+        <input type="range" id="out-ox" min="0" max="280" step="5" value="55">
+        <div class="param"><label>отступ Y, мм</label><span class="val" id="vout-oy">48</span></div>
+        <input type="range" id="out-oy" min="0" max="230" step="5" value="48">
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ── Перо ── -->
+    <div>
+      <div class="section-label">Перо</div>
+      <div class="param-group">
+        <div class="param"><label>S вниз</label><span class="val" id="vpen-dn">200</span></div>
+        <input type="range" id="pen-dn" min="0" max="1000" step="10" value="200">
+        <div class="param"><label>S вверх</label><span class="val" id="vpen-up">50</span></div>
+        <input type="range" id="pen-up" min="0" max="1000" step="10" value="50">
+        <div class="param"><label>скорость, мм/мин</label><span class="val" id="vpen-feed">1500</span></div>
+        <input type="range" id="pen-feed" min="200" max="5000" step="100" value="1500">
+      </div>
+    </div>
+
+  </aside>
+
+</div><!-- .workspace -->
+
+<!--
+  Порядок загрузки:
+  1. script.js  — ядро (PLOTTER namespace, утилиты, draw, gcode, controls)
+  2. gen/*.js   — генераторы, каждый вызывает PLOTTER.register(id, label, panelHTML, fn)
+-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+<script src="script.js"></script>
+<script src="gen/primitives.js"></script>
+<script src="gen/hatch.js"></script>
+<script src="gen/grid.js"></script>
+<script src="gen/tiling.js"></script>
+<script src="gen/curlsphere.js"></script>
+<script src="gen/bezier_truchet.js"></script>
+</body>
+</html>
